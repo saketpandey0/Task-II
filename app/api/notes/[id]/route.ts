@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { updateNote, deleteNote } from "@/services/note.service";
+import { updateNote, deleteNote } from "../../../../services/noteService";
 
 export async function PUT(
   req: Request,

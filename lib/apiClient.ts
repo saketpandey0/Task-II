@@ -1,20 +1,35 @@
 export const api = {
-    getNotes: () => fetch("/api/notes").then(res => res.json()),
+    getNotes: async () => {
+        const res = await fetch('/api/notes');
+        if (!res.ok) throw new Error('Failed to fetch notes');
+        return res.json();
+    },
 
-    createNote: (data: { title: string; content: string }) =>
-        fetch("/api/notes", {
-            method: "POST",
+    createNote: async (data: { title: string; content: string }) => {
+        const res = await fetch('/api/notes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data),
-        }).then(res => res.json()),
+        });
+        if (!res.ok) throw new Error('Failed to create note');
+        return res.json();
+    },
 
-    updateNote: (id: string, data: any) =>
-        fetch(`/api/notes/${id}`, {
-            method: "PUT",
+    updateNote: async (id: string, data: { title: string; content: string }) => {
+        const res = await fetch(`/api/notes/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data),
-        }).then(res => res.json()),
+        });
+        if (!res.ok) throw new Error('Failed to update note');
+        return res.json();
+    },
 
-    deleteNote: (id: string) =>
-        fetch(`/api/notes/${id}`, {
-            method: "DELETE",
-        }),
+    deleteNote: async (id: string) => {
+        const res = await fetch(`/api/notes/${id}`, {
+            method: 'DELETE',
+        });
+        if (!res.ok) throw new Error('Failed to delete note');
+        return res.json();
+    },
 };

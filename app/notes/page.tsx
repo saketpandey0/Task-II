@@ -1,6 +1,6 @@
 "use client";
 
-import NotesApp from "@/components/Notes/NotesApp";
+import NotesApp from "../../components/notes/NotesApp";
 
 export default function NotesPage() {
   return <NotesApp />;

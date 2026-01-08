@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getNotes, createNote } from "@/services/note.service";
+import { getNotes, createNote } from "../../../services/noteService";
 
 export async function GET() {
   const notes = await getNotes();
